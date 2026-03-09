@@ -1,0 +1,305 @@
+:root {
+  --board-bg-1: #c3a57b;
+  --board-bg-2: #b69065;
+  --board-bg-3: #d0b487;
+  --text-main: #242019;
+  --shadow-soft: 0 14px 24px rgba(42, 30, 17, 0.24);
+  --shadow-deep: 0 24px 38px rgba(42, 30, 17, 0.3);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text-main);
+  font-family: "Work Sans", "Segoe UI", "Tahoma", sans-serif;
+  background-color: var(--board-bg-2);
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(255, 240, 209, 0.36), transparent 42%),
+    radial-gradient(circle at 82% 74%, rgba(140, 95, 58, 0.27), transparent 50%),
+    repeating-linear-gradient(
+      112deg,
+      rgba(81, 55, 32, 0.08) 0px,
+      rgba(81, 55, 32, 0.08) 2px,
+      rgba(193, 154, 110, 0.08) 2px,
+      rgba(193, 154, 110, 0.08) 6px
+    ),
+    linear-gradient(140deg, var(--board-bg-1), var(--board-bg-2) 60%, var(--board-bg-3));
+}
+
+.board {
+  width: min(1200px, 96vw);
+  margin: 0 auto;
+  padding: 2rem 0.5rem 4rem;
+}
+
+.board-row {
+  display: grid;
+  gap: 1.4rem;
+  margin-bottom: 1.8rem;
+}
+
+.hero-row {
+  grid-template-columns: repeat(3, minmax(250px, 1fr));
+}
+
+.info-row {
+  grid-template-columns: 1.15fr repeat(3, minmax(210px, 1fr));
+}
+
+.services-row {
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+}
+
+.note-stack {
+  position: relative;
+  min-height: 290px;
+}
+
+/* Fixed stack pin: does not move when the primary note moves */
+.note-stack::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 19px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fffef9, #b23d2f);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.note,
+.single-note {
+  border-radius: 14px;
+  padding: 1rem 1rem 1.1rem;
+  border: 1px solid rgba(50, 35, 20, 0.16);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.note::before,
+.single-note::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 35%);
+  pointer-events: none;
+}
+
+.note-stack .note {
+  position: absolute;
+  inset: 0;
+}
+
+/* Hide internal pins inside stacks; use the fixed stack pin */
+.note-stack .pin {
+  display: none;
+}
+
+.primary {
+  z-index: 2;
+  transition: transform 420ms cubic-bezier(0.2, 0.78, 0.2, 1), box-shadow 420ms ease;
+}
+
+.secondary {
+  z-index: 1;
+  transform: translate(10px, 12px) rotate(-1.8deg);
+  box-shadow: 0 12px 20px rgba(42, 30, 17, 0.2);
+}
+
+.note-stack:is(:hover, :focus-within, .is-open) .primary {
+  transform: translate(0, 96%) rotate(-2deg);
+  box-shadow: var(--shadow-deep);
+}
+
+.note-stack:is(:hover, :focus-within, .is-open) .secondary {
+  transform: translate(0, 0) rotate(0deg);
+}
+
+.note-stack:is(:hover, :focus-within, .is-open) {
+  z-index: 40;
+}
+
+.note-stack:focus-within .primary,
+.note-stack.is-open .primary {
+  outline: 2px solid rgba(58, 40, 21, 0.36);
+  outline-offset: 3px;
+}
+
+.pin {
+  position: absolute;
+  left: 12px;
+  top: 19px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fffef9, #b23d2f);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.6rem;
+  line-height: 1.05;
+  font-family: "Bebas Neue", "Trebuchet MS", sans-serif;
+  letter-spacing: 0.03em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+}
+
+h3 {
+  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+p,
+li {
+  margin: 0;
+  line-height: 1.38;
+  font-size: 0.98rem;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.28rem;
+}
+
+.note p + p {
+  margin-top: 0.5rem;
+}
+
+.note-kicker {
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hint {
+  margin-top: 0.74rem;
+  display: inline-block;
+  padding: 0.18rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(15, 10, 6, 0.09);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.mini {
+  font-size: 0.87rem;
+  opacity: 0.86;
+}
+
+.paper-link {
+  display: inline-block;
+  margin-top: 0.7rem;
+  color: inherit;
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.1em;
+  font-weight: 700;
+}
+
+.single-note {
+  min-height: 240px;
+}
+
+.note-sand {
+  background: #f4e2b8;
+}
+
+.note-cream {
+  background: #f8f0d7;
+}
+
+.note-blue {
+  background: #c9e4f2;
+}
+
+.note-mint {
+  background: #cbefd7;
+}
+
+.note-coral {
+  background: #f5cab8;
+}
+
+.note-peach {
+  background: #f8dcc5;
+}
+
+.note-lime {
+  background: #dae8ad;
+}
+
+.note-olive {
+  background: #d7d8a1;
+}
+
+@media (max-width: 1060px) {
+  .hero-row,
+  .info-row,
+  .services-row {
+    grid-template-columns: repeat(2, minmax(245px, 1fr));
+  }
+
+  .note-stack,
+  .single-note {
+    min-height: 270px;
+  }
+}
+
+@media (max-width: 680px) {
+  .board {
+    width: min(520px, 94vw);
+    padding-top: 1.15rem;
+  }
+
+  .hero-row,
+  .info-row,
+  .services-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .note-stack {
+    min-height: 250px;
+  }
+
+  .note-stack .secondary {
+    transform: translate(8px, 9px) rotate(-1.5deg);
+  }
+
+  .note-stack:is(:hover, :focus-within, .is-open) .primary {
+    transform: translate(0, 90%) rotate(-2deg);
+  }
+}
